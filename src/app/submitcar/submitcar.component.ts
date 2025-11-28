@@ -2,6 +2,11 @@ import { Component } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormGroup } from '@angular/forms';
+import { CarInterface } from '../cars/car.interface';
+import { CarService } from '../cars/car.service';
+import { inject } from '@angular/core';
+import { Router } from '@angular/router';
+import { input } from '@angular/core';
 
 @Component({
   selector: 'app-submitcar',
@@ -25,7 +30,9 @@ export class SubmitcarComponent {
     CarImage: new FormControl(''),
   }
 )
-
+carService = inject(CarService);
+router = inject(Router);
+ car = input<CarInterface | undefined>();
 
 updateName() {
     this.carName.setValue(this.carName.value + ' is the greatest');
@@ -33,6 +40,29 @@ updateName() {
 onSubmit() {
     console.log('forms submitted with ');
     console.table(this.carForm.value);
+
+     const currentCar = this.car();
+
+    if (!currentCar || !currentCar._id) {
+
+      this.createNew(this.carForm.value as CarInterface);
+    // } else {
+
+    //   this.updateExisting(currentUser._id, this.userForm.value as User)
+     }
+  }
+
+  createNew(formValues: CarInterface) {
+    this.carService.addCar({ ...formValues })
+      .subscribe({
+        next: response => {
+          this.router.navigateByUrl('/car-list')
+        },
+        error: (err: Error) => {
+          console.log(err.message);
+          // this.message = err
+        }
+      })
   }
 
 }

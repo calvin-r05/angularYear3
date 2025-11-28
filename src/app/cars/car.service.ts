@@ -5,6 +5,7 @@ import { CarInterface } from './car.interface';
 import { HttpErrorResponse } from '@angular/common/http';
 import { throwError } from 'rxjs';
 import { retry } from 'rxjs';
+import { HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -21,6 +22,42 @@ export class CarService {
       catchError(this.handleError)
     )
   }
+
+  getCarById(id: string): Observable<CarInterface> {
+    return this.http.get<CarInterface>(`${this.apiUrl}/${id}`);
+  }
+
+
+  updateCar(id: string, car: CarInterface): Observable<CarInterface> {
+    console.log('subscribing to update/' + id);
+    let uri = `${this.apiUrl}/${id}`
+    return this.http.put<CarInterface>(uri, car)
+      .pipe(
+        catchError(this.handleError)
+      )
+  }
+
+  deleteCar(id: string) {
+    let uri = `${this.apiUrl}/${id}`
+    return this.http.delete<CarInterface>(uri)
+      .pipe(
+        catchError(this.handleError)
+      )
+  }
+ 
+
+    addCar(car: CarInterface): Observable<CarInterface> {
+
+      const headers = new HttpHeaders({
+    'x-api-key': 'test',
+    'Content-Type': 'application/json'
+  });
+    return this.http.post<CarInterface>(this.apiUrl, car, { headers })
+      .pipe(
+        catchError(this.handleError)
+      );
+  }
+
 
   private handleError(error: HttpErrorResponse): Observable<never> {
     let errorMessage = 'An unknown error occurred';
