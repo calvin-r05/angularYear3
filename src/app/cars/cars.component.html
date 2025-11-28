@@ -2,12 +2,23 @@
 
 @if (cars$ | async; as cars) {
 
-<ul>
-  @for (car of cars; track car._id) {
-  <li>{{car.Name}} - {{ car.Make }} {{car.Model}}</li>
-  }
-</ul>
-} @else {
-Loading cars...
+  <div id="digimon-container">
+    @for (car of cars; track car._id) {
+      <div class="card my-3" style="width: 18rem;">
+        <img [src]="car.CarImage" class="card-img-top" alt="{{ car.Name }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ car.Name }}'s Car</h5>
+          <p class="card-text">make: {{ car.Make }} {{car.Model}}</p>
+          <p class="card-text">Registration: {{car.Registration}}</p>
+          <p class="card-text">Year of Manufacture: {{car.Year}}</p>
+          <p class="card-text">Owner Details</p>
+          <p class="card-text">Phone: {{car.OwnerPhoneNo}}</p>
+          <p class="card-text">Email: {{car.OwnerEmail}}</p>
+        </div>
+      </div>
+    }
+  </div>
 
+} @else {
+  Loading cars...
 }
