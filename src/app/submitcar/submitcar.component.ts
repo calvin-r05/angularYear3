@@ -52,11 +52,13 @@ onSubmit() {
      }
   }
 
+
   createNew(formValues: CarInterface) {
     this.carService.addCar({ ...formValues })
       .subscribe({
         next: response => {
           this.router.navigateByUrl('/car-list')
+          
         },
         error: (err: Error) => {
           console.log(err.message);

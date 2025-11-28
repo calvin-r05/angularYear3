@@ -5,9 +5,10 @@ import { HomeComponent } from './home/home.component';
 import { SubmitcarComponent } from './submitcar/submitcar.component';
 
 export const routes: Routes = [
-    {path: '', component: HomeComponent},
+    {path: '', redirectTo: '/car-list', pathMatch: 'full'},
     {path: 'home', redirectTo: '/'},
     {path: 'car-list', component: CarsComponent},
-    {path: 'car-form', component: SubmitcarComponent}
+    {path: 'car-form', component: SubmitcarComponent},
+    {path: 'car-form:{_id}', component: SubmitcarComponent}
     ];
 

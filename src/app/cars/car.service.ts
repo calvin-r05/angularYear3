@@ -39,7 +39,11 @@ export class CarService {
 
   deleteCar(id: string) {
     let uri = `${this.apiUrl}/${id}`
-    return this.http.delete<CarInterface>(uri)
+     const headers = new HttpHeaders({
+    'x-api-key': 'test',
+    'Content-Type': 'application/json'
+  });
+    return this.http.delete<CarInterface>(uri, { headers })
       .pipe(
         catchError(this.handleError)
       )

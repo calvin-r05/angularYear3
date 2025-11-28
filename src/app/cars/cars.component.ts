@@ -17,4 +17,21 @@ export class CarsComponent {
   private dataService = inject(CarService);
   cars$: Observable<CarInterface[]> = this.service.getCars();
 
+    ngOnInit() {
+    this.loadCars();          
+  }
+
+  loadCars() {
+    this.cars$ = this.service.getCars();
+  }
+
+  DeleteCar(id: string) {
+    this.dataService.deleteCar(id).subscribe({
+      next: response => {
+        console.log('car deleted', response);
+        this.cars$ = this.service.getCars(); // Refresh the list after deletion
+      },
+      error: err => console.error('Error deleting car', err)
+    });
+  }
 }
