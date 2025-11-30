@@ -11,12 +11,17 @@
           <p class="card-text">make: {{ car.Make }} {{car.Model}}</p>
           <p class="card-text">Registration: {{car.Registration}}</p>
           <p class="card-text">Year of Manufacture: {{car.Year}}</p>
+           <p class="card-text">Car ID: {{car._id}}</p>
           <p class="card-text">Owner Details</p>
           <p class="card-text">Phone: {{car.OwnerPhoneNo}}</p>
           <p class="card-text">Email: {{car.OwnerEmail}}</p>
         </div>
           <button class="btn btn-danger" (click)="DeleteCar(car._id!)" type="submit">
       Delete
+    </button>
+
+     <button class="btn btn-primary"  type="submit">
+      Update
     </button>
       </div>
     }

@@ -46,12 +46,24 @@ onSubmit() {
     if (!currentCar || !currentCar._id) {
 
       this.createNew(this.carForm.value as CarInterface);
-    // } else {
+     } else {
 
-    //   this.updateExisting(currentUser._id, this.userForm.value as User)
+       this.updateExisting(currentCar._id, this.carForm.value as CarInterface);
      }
   }
 
+  updateExisting(id: string, updatedValues: CarInterface) {
+    this.carService.updateCar(id, { ...updatedValues })
+      .subscribe({
+        next: response => {
+          this.router.navigateByUrl('/car-list')
+        },
+        error: (err: Error) => {
+          console.log(err.message);
+          // this.message = err
+        }
+      })
+  }
 
   createNew(formValues: CarInterface) {
     this.carService.addCar({ ...formValues })

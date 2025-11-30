@@ -4,6 +4,7 @@ import { inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CarInterface } from './car.interface';
 import { AsyncPipe } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cars',
@@ -13,7 +14,7 @@ import { AsyncPipe } from '@angular/common';
 })
 export class CarsComponent {
   service = inject(CarService)
-  
+  router = inject(Router);
   private dataService = inject(CarService);
   cars$: Observable<CarInterface[]> = this.service.getCars();
 
@@ -23,6 +24,18 @@ export class CarsComponent {
 
   loadCars() {
     this.cars$ = this.service.getCars();
+  }
+updateExisting(id: string, updatedValues: CarInterface) {
+    this.service.updateCar(id, { ...updatedValues })
+      .subscribe({
+        next: response => {
+          this.router.navigateByUrl('/car-list')
+        },
+        error: (err: Error) => {
+          console.log(err.message);
+          // this.message = err
+        }
+      })
   }
 
   DeleteCar(id: string) {

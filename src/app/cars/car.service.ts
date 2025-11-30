@@ -28,14 +28,6 @@ export class CarService {
   }
 
 
-  updateCar(id: string, car: CarInterface): Observable<CarInterface> {
-    console.log('subscribing to update/' + id);
-    let uri = `${this.apiUrl}/${id}`
-    return this.http.put<CarInterface>(uri, car)
-      .pipe(
-        catchError(this.handleError)
-      )
-  }
 
   deleteCar(id: string) {
     let uri = `${this.apiUrl}/${id}`
@@ -48,7 +40,18 @@ export class CarService {
         catchError(this.handleError)
       )
   }
- 
+ updateCar(id: string, car: CarInterface): Observable<CarInterface> {
+    console.log('subscribing to update/' + id);
+    let uri = `${this.apiUrl}/${id}`
+     const headers = new HttpHeaders({
+    'x-api-key': 'test',
+    'Content-Type': 'application/json'
+  });
+    return this.http.put<CarInterface>(uri, car, { headers })
+      .pipe(
+        catchError(this.handleError)
+      )
+  }
 
     addCar(car: CarInterface): Observable<CarInterface> {
 
