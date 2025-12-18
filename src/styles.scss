@@ -1,8 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
-#digimon-container {
+#car-container {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+}
+.invalid-input {
+  border: 2px solid red !important;
+  background: #ffe6e6; /* slight tint optional */
+}
+
+.invalid-text {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 4px;
 }
 
 html, body { height: 100%; }

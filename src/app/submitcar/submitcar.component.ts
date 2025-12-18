@@ -7,11 +7,16 @@ import { CarService } from '../cars/car.service';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { input } from '@angular/core';
+import { Validators } from '@angular/forms';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-submitcar',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,
+     MatInputModule,
+     MatButtonModule],
   templateUrl: './submitcar.component.html',
   styleUrl: './submitcar.component.scss'
 })
@@ -20,13 +25,24 @@ export class SubmitcarComponent {
   carName = new FormControl('test');
   carForm  = new FormGroup (
   {
-    Name: new FormControl(''),
-    Make: new FormControl(''),
-    Model: new FormControl(''),
-    Year: new FormControl(''),
-    Registration: new FormControl(''),
-    OwnerEmail: new FormControl(''),
-    OwnerPhoneNo: new FormControl(''),
+    Name: new FormControl('', [Validators.required, Validators.minLength(2)]),
+    Make: new FormControl('', [Validators.required]),
+    Model: new FormControl('', [Validators.required]),
+    Year: new FormControl('', [Validators.required
+      , Validators.pattern(/^(19|20)\d{2}$/)
+    ]
+    ),
+    Registration: new FormControl('',[Validators.required,
+      Validators.pattern(/^[0-9]{2,3}[A-Za-z]{1,2}[0-9]{1,5}$/)]
+    ),
+    OwnerEmail: new FormControl('', [
+    Validators.required,
+    Validators.email
+  ]),
+    OwnerPhoneNo: new FormControl('', [
+    Validators.required,
+    Validators.pattern(/^08[1-9]\d{7}$/)
+  ]),
     CarImage: new FormControl(''),
   }
 )
@@ -37,10 +53,16 @@ router = inject(Router);
 updateName() {
     this.carName.setValue(this.carName.value + ' is the greatest');
   }
+  submitted = false;
 onSubmit() {
-    console.log('forms submitted with ');
-    console.table(this.carForm.value);
-
+  console.log('✅ onSubmit called');
+  this.submitted = true;
+   if (this.carForm.invalid) {
+     console.log(' Form invalid, not submitting', this.carForm.errors, this.carForm.value);
+    this.carForm.markAllAsTouched(); 
+    return;                           
+  }
+  console.log(' Form valid, submitting', this.carForm.value);
      const currentCar = this.car();
 
     if (!currentCar || !currentCar._id) {

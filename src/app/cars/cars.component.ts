@@ -8,6 +8,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cars',
+  standalone: true,
   imports: [AsyncPipe],
   templateUrl: './cars.component.html',
   styleUrl: './cars.component.scss'

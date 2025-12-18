@@ -14,7 +14,7 @@ export class CarService {
 
   private http = inject(HttpClient)
 
-    private apiUrl = 'http://localhost:3000/api/v1/cars'  // for now - we should read this from an env variable
+    private apiUrl = 'http://localhost:3000/api/v1/cars' 
 
   getCars(): Observable<CarInterface[]> {
     return this.http.get<CarInterface[]>(this.apiUrl).pipe(

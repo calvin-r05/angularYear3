@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { User } from './users/user.interface';
 import { inject } from '@angular/core';
 import { environment } from '../environments/environment';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ import { environment } from '../environments/environment';
 export class AuthCustomService {
 readonly currentUser$ : BehaviorSubject<User | null> ;
   readonly isAuthenticated$ : BehaviorSubject<boolean>;
-
+  private router = inject(Router);
   private http = inject(HttpClient)
 
   constructor() {this.currentUser$ = new BehaviorSubject<User | null> 
@@ -40,11 +41,13 @@ readonly currentUser$ : BehaviorSubject<User | null> ;
   }
   private Uri = `${environment.apiUri}`;
   private authenticateTimeout?: any;
+
   public logout() {
     localStorage.removeItem('user');
-    localStorage.removeItem('token');
+    localStorage.removeItem('accessToken');
     this.currentUser$.next(null);
     this.isAuthenticated$.next(false);
+     this.router.navigate(['/login']);
   }
 
    public login(email: string, password: string): Observable<any> {

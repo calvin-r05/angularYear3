@@ -7,5 +7,5 @@ export interface CarInterface {
     Registration : string;
     OwnerEmail: string;
     OwnerPhoneNo: string;
-    CarImage: string;
+    CarImage?: string;
 }

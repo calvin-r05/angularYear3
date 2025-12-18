@@ -1,55 +1,94 @@
-<label for="carname">Owners Name: </label>
-<input type="text" id="carname" type="text" class= "form-control" [formControl]="carName">
+<h1>Submit Car</h1>
 
-<p>Current Value {{carName.value}}</p>
+<form [formGroup]="carForm" (ngSubmit)="onSubmit()">
 
-<form [formGroup]="carForm" (ngSubmit)="onSubmit()" class="car-form">
   <div>
-    <label for="name">Name: </label>
-    <input id="Name" type="text" formControlName="Name" />
-  </div>
-  <div>
-    <label for="Make">
-      Make </label>
-    <input type="text" formControlName="Make" id="Make" />
-  </div>
-
-<div>
-    <label for="Model">
-      Model </label>
-    <input type="text" formControlName="Model" id="Model" />
-  </div>
-
-<div>
-    <label for="Year">
-      Vehicle Year </label>
-    <input type="text" formControlName="Year" id="Year" />
+    <mat-form-field appearance="fill">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="Name" type="text">
+      <mat-error>
+        <span>Name is required and must be at least 2 characters.</span>
+      </mat-error>
+    </mat-form-field>
   </div>
 
   <div>
-    <label for="Registration">
-      Car Registration </label>
-    <input type="text" formControlName="Registration" id="Registration" />
+    <mat-form-field appearance="fill">
+      <mat-label>Make</mat-label>
+      <input matInput formControlName="Make" type="text">
+      <mat-error>
+        <span>Make is required.</span>
+      </mat-error>
+    </mat-form-field>
   </div>
 
-<div>
-    <label for="OwnerPhoneNo">
-      Owner Phone No </label>
-    <input type="text" formControlName="OwnerPhoneNo" id="OwnerPhoneNo" />
-  </div>
-
-
-  
   <div>
-    <label for="OwnerEmail" email>
-      Email: </label>
-    <input type="email" formControlName="OwnerEmail" id="OwnerEmail" />
+    <mat-form-field appearance="fill">
+      <mat-label>Model</mat-label>
+      <input matInput formControlName="Model" type="text">
+      <mat-error>
+        <span>Model is required.</span>
+      </mat-error>
+    </mat-form-field>
   </div>
+
   <div>
-    <label for="CarImage">
-      Link to image </label>
-    <input type="text" formControlName="CarImage" id="CarImage" />
+    <mat-form-field appearance="fill">
+      <mat-label>Vehicle Year</mat-label>
+      <input matInput formControlName="Year" type="text">
+      <mat-error>
+        <span>Year must be between 1900 and the current year.</span>
+      </mat-error>
+    </mat-form-field>
   </div>
- 
-  <button class= "btn btn-primary" type="submit">Submit</button>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Car Registration</mat-label>
+      <input matInput formControlName="Registration" type="text">
+      <mat-error>
+        <span>Registration format is invalid.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Owner Phone No</mat-label>
+      <input matInput formControlName="OwnerPhoneNo" type="text">
+      <mat-error>
+        <span>Phone must start with 08 and be 10 digits.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Owner Email</mat-label>
+      <input matInput formControlName="OwnerEmail" type="email">
+      <mat-error>
+        <span>Please enter a valid email address.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div>
+    <mat-form-field appearance="fill">
+      <mat-label>Link to image</mat-label>
+      <input matInput formControlName="CarImage" type="text">
+      <mat-error>
+        <span>Please enter a valid image URL.</span>
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <button
+    mat-raised-button
+    type="submit"
+    color="primary"
+    [disabled]="carForm.invalid"
+  >
+    Submit
+  </button>
+
 </form>
