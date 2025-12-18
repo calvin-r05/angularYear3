@@ -5,7 +5,7 @@ import { FormGroup } from '@angular/forms';
 import { CarInterface } from '../cars/car.interface';
 import { CarService } from '../cars/car.service';
 import { inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { input } from '@angular/core';
 import { Validators } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
@@ -48,12 +48,19 @@ export class SubmitcarComponent {
 )
 carService = inject(CarService);
 router = inject(Router);
+route= inject(ActivatedRoute);
  car = input<CarInterface | undefined>();
+
+
+
+ 
 
 updateName() {
     this.carName.setValue(this.carName.value + ' is the greatest');
   }
-  submitted = false;
+
+ currentCar : CarInterface | undefined;
+submitted = false;
 onSubmit() {
   console.log(' onSubmit called');
   this.submitted = true;
@@ -63,15 +70,29 @@ onSubmit() {
     return;                           
   }
   console.log(' Form valid, submitting', this.carForm.value);
-     const currentCar = this.car();
 
-    if (!currentCar || !currentCar._id) {
+    if (!this.currentCar || !this.currentCar._id) {
 
       this.createNew(this.carForm.value as CarInterface);
      } else {
 
-       this.updateExisting(currentCar._id, this.carForm.value as CarInterface);
+       this.updateExisting(this.currentCar._id, this.carForm.value as CarInterface);
      }
+  }
+
+  ngOnInit() {
+    const id = this.route.snapshot.paramMap.get('_id');
+     if (id) {
+    this.carService.getCarById(id).subscribe({
+      next: (car) => {
+        this.currentCar = car;
+        this.carForm.patchValue(car);
+      },
+      error: (err) => {
+        console.error('Error loading car for update', err);
+      }
+    });
+  }
   }
 
   updateExisting(id: string, updatedValues: CarInterface) {

@@ -46,6 +46,10 @@ updateExisting(id: string, updatedValues: CarInterface) {
       })
   }
 
+  goToUpdate(id: string) {
+  this.router.navigate(['/car-form', id]);
+}
+
   DeleteCar(id: string) {
     this.dataService.deleteCar(id).subscribe({
       next: response => {

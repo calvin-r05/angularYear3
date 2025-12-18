@@ -27,7 +27,6 @@
 }
 
 @if (cars$ | async; as cars) {
-
   <div id="car-container">
     @for (car of cars; track car._id) {
       <div class="card my-3" style="width: 18rem;">
@@ -37,22 +36,29 @@
           <p class="card-text">make: {{ car.Make }} {{car.Model}}</p>
           <p class="card-text">Registration: {{car.Registration}}</p>
           <p class="card-text">Year of Manufacture: {{car.Year}}</p>
-           <p class="card-text">Car ID: {{car._id}}</p>
+          <p class="card-text">Car ID: {{car._id}}</p>
           <p class="card-text">Owner Details</p>
           <p class="card-text">Phone: {{car.OwnerPhoneNo}}</p>
           <p class="card-text">Email: {{car.OwnerEmail}}</p>
         </div>
-          <button class="btn btn-danger" (click)="DeleteCar(car._id!)" type="submit">
-      Delete
-    </button>
 
-     <button class="btn btn-primary"  type="submit">
-      Update
-    </button>
+        <button
+          class="btn btn-danger"
+          type="button"
+          (click)="DeleteCar(car._id!)"
+        >
+          Delete
+        </button>
+        <button
+          class="btn btn-primary"
+          type="button"
+          (click)="goToUpdate(car._id!)"
+        >
+          Update
+        </button>
       </div>
     }
   </div>
-
 } @else {
-  Loading cars...
+  <p>Loading cars...</p>
 }

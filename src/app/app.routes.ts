@@ -12,7 +12,7 @@ export const routes: Routes = [
     {path: 'home', redirectTo: '/'},
     {path: 'car-list', component: CarsComponent},
     {path: 'car-form', component: SubmitcarComponent},
-    {path: 'car-form:{_id}', component: SubmitcarComponent},
+    {path: 'car-form/:_id', component: SubmitcarComponent},
     {path: 'update-car', component: UpdateCarComponent},
     {path: 'users', component: Users},
     {path: 'login', component: LoginComponent}
