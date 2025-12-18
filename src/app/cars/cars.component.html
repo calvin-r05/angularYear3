@@ -1,5 +1,31 @@
 <h2>Car List</h2>
 
+<div class="search-container">
+  <mat-form-field appearance="fill" class="search-field">
+    <mat-label>Search by registration</mat-label>
+    <input
+      matInput
+      #regInput
+      placeholder="e.g. 07DL3479"
+      type="text"
+    />
+  </mat-form-field>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="checkRegistration(regInput.value)"
+  >
+    Search
+  </button>
+</div>
+
+@if (searchMessage) {
+  <p [class.text-success]="searchSuccess" [class.text-danger]="!searchSuccess">
+    {{ searchMessage }}
+  </p>
+}
+
 @if (cars$ | async; as cars) {
 
   <div id="car-container">

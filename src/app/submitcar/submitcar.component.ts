@@ -33,7 +33,7 @@ export class SubmitcarComponent {
     ]
     ),
     Registration: new FormControl('',[Validators.required,
-      Validators.pattern(/^[0-9]{2,3}[A-Za-z]{1,2}[0-9]{1,5}$/)]
+      Validators.pattern(/^[0-9]{2,3}[A-Z]{1,2}[0-9]{1,5}$/)]
     ),
     OwnerEmail: new FormControl('', [
     Validators.required,
@@ -55,7 +55,7 @@ updateName() {
   }
   submitted = false;
 onSubmit() {
-  console.log('✅ onSubmit called');
+  console.log(' onSubmit called');
   this.submitted = true;
    if (this.carForm.invalid) {
      console.log(' Form invalid, not submitting', this.carForm.errors, this.carForm.value);

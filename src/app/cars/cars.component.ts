@@ -5,11 +5,18 @@ import { Observable } from 'rxjs';
 import { CarInterface } from './car.interface';
 import { AsyncPipe } from '@angular/common';
 import { Router } from '@angular/router';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatInputModule} from '@angular/material/input';
+import {MatButtonModule} from '@angular/material/button';
+
 
 @Component({
   selector: 'app-cars',
   standalone: true,
-  imports: [AsyncPipe],
+  imports: [AsyncPipe,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule],
   templateUrl: './cars.component.html',
   styleUrl: './cars.component.scss'
 })
@@ -48,4 +55,33 @@ updateExisting(id: string, updatedValues: CarInterface) {
       error: err => console.error('Error deleting car', err)
     });
   }
+
+  searchMessage = '';
+searchSuccess = false;
+checkRegistration(reg: string) {
+  if (!reg) {
+    this.searchSuccess = false;
+    this.searchMessage = 'Please enter a registration.';
+    return;
+  }
+
+  this.service.getCarByRegistration(reg).subscribe({
+    next: car => {
+      this.searchSuccess = true;
+      this.searchMessage = `Registration ${reg.toUpperCase()} is a registered car.`;
+      console.log('Found car', car);
+    },
+    error: err => {
+      if (err.status === 404) {
+        this.searchSuccess = false;
+        this.searchMessage = `Registration ${reg.toUpperCase()} is not a registered car.`;
+      } else {
+        this.searchSuccess = false;
+        this.searchMessage = 'An error occurred while searching. Please try again.';
+        console.error('Error searching by registration', err);
+      }
+    }
+  });
+}
+
 }

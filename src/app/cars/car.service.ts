@@ -27,7 +27,9 @@ export class CarService {
     return this.http.get<CarInterface>(`${this.apiUrl}/${id}`);
   }
 
-
+getCarByRegistration(registration: string): Observable<CarInterface> {
+    return this.http.get<CarInterface>(`${this.apiUrl}/registration/${registration}`);
+  }
 
   deleteCar(id: string) {
     let uri = `${this.apiUrl}/${id}`
@@ -65,7 +67,7 @@ export class CarService {
       );
   }
 
-
+  
   private handleError(error: HttpErrorResponse): Observable<never> {
     let errorMessage = 'An unknown error occurred';
 
